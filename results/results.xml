@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="12.804583999999998">
+<testsuite name="mousehover.spec.js" timestamp="2026-12-14T06:22:58.356Z" hostname="chromium" tests="1" failures="0" skipped="0" time="11.075" errors="0">
+<testcase name="Mouse Hover" classname="mousehover.spec.js" time="11.075">
+</testcase>
+</testsuite>
+</testsuites>
