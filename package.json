@@ -6,6 +6,11 @@
   "scripts": {
    
   },
+  reporter: [
+  ['list'],
+  ['html', { outputFolder: 'playwright-report', open: 'never' }],
+  ['allure-playwright']
+],
   "keywords": [],
   "author": "",
   "license": "ISC",
