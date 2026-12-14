@@ -16,7 +16,7 @@ pipeline {
             }
         }
 
-        stage('Install Playwright Browsers') {
+        stage('Install Chromium') {
             steps {
                 bat 'npx playwright install chromium'
             }
@@ -24,21 +24,32 @@ pipeline {
 
         stage('Execute Playwright Tests') {
             steps {
-                bat 'npx playwright test'
+                bat 'npx playwright test --project=chromium'
             }
         }
     }
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
+            script {
+                if (fileExists('allure-results')) {
+                    allure([
+                        includeProperties: false,
+                        results: [[path: 'allure-results']]
+                    ])
+                }
+            }
+
+            archiveArtifacts artifacts: 'playwright-report/**, test-results/**, allure-results/**',
                              allowEmptyArchive: true
         }
+
         success {
-            echo 'Playwright execution completed successfully!'
+            echo 'Chromium Playwright execution completed successfully!'
         }
+
         failure {
-            echo 'Playwright execution failed. Check the console output.'
+            echo 'Playwright execution failed. Check Jenkins reports.'
         }
     }
 }
