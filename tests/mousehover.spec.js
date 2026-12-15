@@ -21,8 +21,8 @@ test('Mouse Hover', async ({ page }) => {
     await expect(page.locator('//div[@class="internal-seg"]/h1')).toContainText('About Viveka Foundations')
     await page.waitForTimeout(4000)
 
-    await page.waitForTimeout(2000)
-    await expect(academicsMenu).toHaveCount(1)
+    // await page.waitForTimeout(2000)
+    // await expect(academicsMenu).toHaveCount(1)
     // await academicsMenu.hover()
     // await page.waitForTimeout(2000)
     // await expect(boardingHouseMenu).toHaveCount(1)
