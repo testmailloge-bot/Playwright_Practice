@@ -9,11 +9,21 @@ test.beforeEach('Login', async ({ page }) => {
     await page.getByRole('button', { name: 'Login' }).click();
 })
 
+
+test.afterEach('Logout', async ({ page }) => {
+    await page.locator('.oxd-userdropdown-tab').click();
+    await page.getByRole('menuitem', { name: 'Logout' }).click();
+    await expect(page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+
+})
+
+
 test('Validation 1', async ({ page }) => {
     await expect(page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index');
     await expect(page).toHaveTitle('OrangeHRM');
     await expect(page.locator('.oxd-topbar-header-breadcrumb-module')).toHaveText('Dashboard');
 })
+
 
 test('Validation 2', async ({ page }) => {
     await page.getByText('PIM').click();
@@ -24,11 +34,4 @@ test('Validation 2', async ({ page }) => {
     await columnHeaderCheckBox.check();
     await expect(columnHeaderCheckBox).toBeChecked();
     await expect(page.getByRole('button', { name: 'Add' })).toBeEnabled();
-})
-
-test.afterEach('Logout', async ({ page }) => {
-    await page.locator('.oxd-userdropdown-tab').click();
-    await page.getByRole('menuitem', { name: 'Logout' }).click();
-    await expect(page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
-
 })
